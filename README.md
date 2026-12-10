@@ -16,7 +16,7 @@ SDLauncher
 - XAML
 
 Как запустить
-1. Установите [Visual Studio 2022](https://visualstudio.microsoft.com/) с компонентом «Разработка классических приложений .NET».
+1. Установите [Visual Studio 2026](https://visualstudio.microsoft.com/) с компонентом «Разработка классических приложений .NET».
 2. Клонируйте репозиторий:
    ```bash
    git clone https://github.com/artemgorodilov13-cmd/sdLauncher.git
