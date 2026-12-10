@@ -1,0 +1,112 @@
+<Window x:Class="GameLauncher.BirthdayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GameLauncher"
+        Title="SDLauncher"
+        Width="720" Height="640"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#12100E"
+        WindowStyle="None"
+        AllowsTransparency="False">
+
+    <Grid x:Name="RootGrid">
+        <!-- Мягкое тёплое свечение по центру -->
+        <Ellipse x:Name="Glow" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Width="900" Height="900" IsHitTestVisible="False">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#55FFB347" Offset="0" />
+                    <GradientStop Color="#20F06595" Offset="0.45" />
+                    <GradientStop Color="#00000000" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Салют: кастомный слой, поверх фона, но под тортом -->
+        <local:FireworksLayer x:Name="Fireworks" IsHitTestVisible="False" />
+
+        <!-- Сцена: торт, надписи, кнопка -->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Margin="0,0,0,0">
+
+            <!-- Торт -->
+            <Grid x:Name="CakeGrid" Width="280" Height="200"
+                  HorizontalAlignment="Center" Margin="0,0,0,32">
+
+                <!-- Подставка -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="260" Height="14" CornerRadius="7"
+                        Background="#2E2622" />
+
+                <!-- Нижний этаж -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="220" Height="60" CornerRadius="10" Margin="0,0,0,12"
+                        Background="#D68A5C" />
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="220" Height="10" Margin="0,0,0,62"
+                        Background="#F5E6D8" Opacity="0.9" />
+
+                <!-- Средний этаж -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="170" Height="50" CornerRadius="10" Margin="0,0,0,78"
+                        Background="#E8A87C" />
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="170" Height="8" Margin="0,0,0,120"
+                        Background="#F5E6D8" Opacity="0.9" />
+
+                <!-- Верхний этаж -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="120" Height="40" CornerRadius="10" Margin="0,0,0,132"
+                        Background="#F5C5A8" />
+                <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Width="120" Height="6" Margin="0,0,0,166"
+                        Background="#F5E6D8" Opacity="0.9" />
+
+                <!-- Свечи: заполняются в code-behind -->
+                <Canvas x:Name="CandlesCanvas" HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom" Width="120" Height="60"
+                        Margin="0,0,0,172" />
+            </Grid>
+
+            <!-- Заголовок -->
+            <TextBlock x:Name="TitleText"
+                       HorizontalAlignment="Center"
+                       Foreground="White"
+                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                       FontSize="34" FontWeight="SemiBold"
+                       TextAlignment="Center" Margin="40,0,40,0"
+                       TextWrapping="Wrap" />
+
+            <!-- Возраст, если указан год -->
+            <TextBlock x:Name="AgeText"
+                       HorizontalAlignment="Center"
+                       Foreground="#B8A79A"
+                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                       FontSize="16"
+                       Margin="0,10,0,0"
+                       Opacity="0.7" />
+
+            <!-- Кнопка -->
+            <Button x:Name="ContinueButton"
+                    Content="{local:Tr BirthdayContinue}"
+                    Style="{StaticResource AccentButton}"
+                    HorizontalAlignment="Center"
+                    Padding="36,12" FontSize="15"
+                    Margin="0,40,0,0"
+                    Click="Continue_Click" />
+        </StackPanel>
+    </Grid>
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.5" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+</Window>

@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Фон окна -->
+    <LinearGradientBrush x:Key="WindowBackground" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#181B24" Offset="0" />
+        <GradientStop Color="#0E1015" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Акцент: кнопки, полосы статистики -->
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5B8CFF" Offset="0" />
+        <GradientStop Color="#4C5CF0" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BarGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#4C7BF4" Offset="0" />
+        <GradientStop Color="#9B6BFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Ховер и границы -->
+    <SolidColorBrush x:Key="AccentHover"      Color="#6A93FF" />
+    <SolidColorBrush x:Key="GhostHover"       Color="#2A2F3B" />
+    <SolidColorBrush x:Key="BorderSubtle"     Color="#262B37" />
+    <SolidColorBrush x:Key="BorderCard"       Color="#2A2F3B" />
+
+    <!-- Текст -->
+    <SolidColorBrush x:Key="TextPrimary"      Color="White" />
+    <SolidColorBrush x:Key="TextMuted"        Color="#8A91A3" />
+    <SolidColorBrush x:Key="TextFaint"        Color="#5A6172" />
+    <SolidColorBrush x:Key="TextAccent"       Color="#B8C4FF" />
+
+    <!-- Поверхности -->
+    <SolidColorBrush x:Key="SurfaceCard"      Color="#1E222B" />
+    <SolidColorBrush x:Key="SurfaceField"     Color="#1E222B" />
+    <SolidColorBrush x:Key="SurfaceTile"      Color="#1E222B" />
+    <SolidColorBrush x:Key="SurfaceBarBg"     Color="#2A2F3B" />
+
+</ResourceDictionary>

@@ -1,0 +1,8 @@
+C:\PublishResult\GameLauncher.pdb
+C:\PublishResult\D3DCompiler_47_cor3.dll
+C:\PublishResult\PenImc_cor3.dll
+C:\PublishResult\PresentationNative_cor3.dll
+C:\PublishResult\vcruntime140_cor3.dll
+C:\PublishResult\wpfgfx_cor3.dll
+C:\PublishResult\e_sqlite3.dll
+C:\PublishResult\GameLauncher.exe
